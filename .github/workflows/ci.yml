@@ -55,7 +55,8 @@ jobs:
           cache: pip
           cache-dependency-path: model/requirements.txt
       - name: Install dependencies
-        run: pip install -r model/requirements.txt pytest
+        # model tests import backend config (pydantic-settings), so install the full backend set
+        run: pip install -r backend/requirements.txt
       - name: Run model and data-generation tests
         run: python -m pytest model/tests data_generation/tests -q
 

@@ -110,6 +110,6 @@ swarm/
 Every push and PR runs the full suite in CI (see the badge above):
 
 - **Backend**: 34 unit & integration tests against a real PostgreSQL database (health, CRUD, intelligence, ML features, clusters). Local setup: apply `database/schema/*.sql` then `database/seeds/*.sql`, then `cd backend && pytest tests -q`.
-- **Model & data generation**: 10 tests for the fraud model artifacts and synthetic data generator (`pytest model/tests data_generation/tests -q`).
+- **Model & data generation**: 15 tests for the fraud model artifacts and synthetic data generator (`pytest model/tests data_generation/tests -q`).
 - **Frontend**: `oxlint` plus clean production bundle build (`tsc -b && vite build`) and Vercel production deployment.
 - **Database**: 31-table schema verification + relationship graph integrity.

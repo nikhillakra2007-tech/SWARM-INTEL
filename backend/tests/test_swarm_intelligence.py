@@ -18,7 +18,7 @@ client=TestClient(app)
 
 def get_c013():
     db=SessionLocal()
-    c=db.query(Customer).first()
+    c=db.query(Customer).filter(Customer.customer_ref=="C013").first()
     db.close()
     return str(c.customer_id)
 

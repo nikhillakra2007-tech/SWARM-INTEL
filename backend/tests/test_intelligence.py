@@ -16,7 +16,7 @@ def test_graph_build():
 
 def test_fraud_cluster_reconstruction():
     db = SessionLocal()
-    c = db.query(Customer).first()
+    c = db.query(Customer).filter(Customer.customer_ref=="C013").first()
     signals = analyze_entity(db, "CUSTOMER", str(c.customer_id))
     types = {s["signal_type"] for s in signals}
     assert "SHARED_DEVICE" in types
@@ -25,7 +25,7 @@ def test_fraud_cluster_reconstruction():
 
 def test_features():
     db = SessionLocal()
-    c = db.query(Customer).first()
+    c = db.query(Customer).filter(Customer.customer_ref=="C013").first()
     feats = build_features(db, "CUSTOMER", str(c.customer_id))
     assert feats["shared_device_count"] >= 1
     assert feats["degree"] >= 4

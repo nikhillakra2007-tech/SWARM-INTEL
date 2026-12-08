@@ -22,7 +22,7 @@ def test_list_customers():
 
 def test_get_customer():
     db = SessionLocal()
-    c = db.query(Customer).first()
+    c = db.query(Customer).filter(Customer.customer_ref=="C001").first()
     db.close()
     r = client.get(f"/api/customers/{c.customer_id}")
     assert r.status_code == 200
@@ -30,7 +30,7 @@ def test_get_customer():
 
 def test_network():
     db = SessionLocal()
-    c = db.query(Customer).first()
+    c = db.query(Customer).filter(Customer.customer_ref=="C013").first()
     db.close()
     r = client.get(f"/api/relationships/CUSTOMER/{c.customer_id}")
     assert r.status_code == 200
@@ -38,7 +38,7 @@ def test_network():
 
 def test_fraud_analyze():
     db = SessionLocal()
-    c = db.query(Customer).first()
+    c = db.query(Customer).filter(Customer.customer_ref=="C013").first()
     db.close()
     r = client.post(f"/api/fraud/analyze/CUSTOMER/{c.customer_id}")
     assert r.status_code == 200
@@ -46,7 +46,7 @@ def test_fraud_analyze():
 
 def test_risk():
     db = SessionLocal()
-    c = db.query(Customer).first()
+    c = db.query(Customer).filter(Customer.customer_ref=="C013").first()
     db.close()
     # risk may need generation via analyze first
     r = client.get(f"/api/risk/CUSTOMER/{c.customer_id}")

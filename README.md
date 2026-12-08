@@ -2,6 +2,8 @@
 
 > **Detect the network. Understand the signal. Stop the fraud.**
 
+[![CI](https://github.com/nikhillakra2007-tech/SWARM-INTEL/actions/workflows/ci.yml/badge.svg)](https://github.com/nikhillakra2007-tech/SWARM-INTEL/actions/workflows/ci.yml)
+
 SWARM•INTEL is an AI-driven lending fraud intelligence platform designed to identify hidden relationships and coordinated fraud patterns across the lending ecosystem before traditional loan-level checks.
 
 Instead of evaluating a loan application only as an isolated record, SWARM•INTEL analyzes the **network surrounding an entity** — customers, devices, mobile numbers, addresses, bank accounts, dealers, applications, loans, guarantors, locations, and repayment behavior.
@@ -105,6 +107,9 @@ swarm/
 
 ## 🧪 Tests
 
+Every push and PR runs the full suite in CI (see the badge above):
+
+- **Backend**: 34 unit & integration tests against a real PostgreSQL database (health, CRUD, intelligence, ML features, clusters). Local setup: apply `database/schema/*.sql` then `database/seeds/*.sql`, then `cd backend && pytest tests -q`.
+- **Model & data generation**: 10 tests for the fraud model artifacts and synthetic data generator (`pytest model/tests data_generation/tests -q`).
+- **Frontend**: `oxlint` plus clean production bundle build (`tsc -b && vite build`) and Vercel production deployment.
 - **Database**: 31-table schema verification + relationship graph integrity.
-- **Backend**: 12 comprehensive unit & integration tests (health, CRUD, intelligence, ML features, clusters).
-- **Frontend**: Clean production bundle build (`tsc -b && vite build`) and Vercel production deployment.

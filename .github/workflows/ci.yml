@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: swarm_lending
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Install backend dependencies
+        run: pip install -r backend/requirements.txt
+      - name: Apply database schema
+        run: |
+          for f in 001_extensions 002_types 003_tables 004_relationships 005_indexes 006_constraints 007_views; do
+            psql postgresql://postgres:postgres@localhost:5432/swarm_lending -v ON_ERROR_STOP=1 -f "database/schema/$f.sql"
+          done
+      - name: Load seed data
+        run: |
+          for f in database/seeds/*.sql; do
+            psql postgresql://postgres:postgres@localhost:5432/swarm_lending -v ON_ERROR_STOP=1 -f "$f"
+          done
+      - name: Run backend tests
+        run: cd backend && python -m pytest tests -q
+
+  model-and-data-generation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: model/requirements.txt
+      - name: Install dependencies
+        run: pip install -r model/requirements.txt pytest
+      - name: Run model and data-generation tests
+        run: python -m pytest model/tests data_generation/tests -q
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        run: cd frontend && npm ci
+      - name: Lint
+        run: cd frontend && npx oxlint
+      - name: Build
+        run: cd frontend && npm run build

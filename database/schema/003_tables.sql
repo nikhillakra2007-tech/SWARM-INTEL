@@ -358,7 +358,9 @@ CREATE TABLE IF NOT EXISTS fraud_signals (
                             'MULTIPLE_BANK_ACCOUNT_LINK','UNUSUAL_DEALER_CLUSTER',
                             'LOCATION_ANOMALY','RAPID_APPLICATION_BURST','UNUSUAL_REPAYMENT_PATTERN',
                             'SHARED_BANK_ACCOUNT','SHARED_ADDRESS','SHARED_GUARANTOR',
-                            'DEVICE_VELOCITY','IP_VELOCITY','BEHAVIOURAL_ANOMALY'
+                            'DEVICE_VELOCITY','IP_VELOCITY','BEHAVIOURAL_ANOMALY',
+                            'SHARED_MOBILE','SAME_IP','HIGH_NETWORK_CONNECTIVITY',
+                            'RAPID_CLUSTER_GROWTH'
                         )),
     severity            signal_severity NOT NULL DEFAULT 'MEDIUM',
     score               NUMERIC(5,2) NOT NULL CHECK (score BETWEEN 0 AND 100),
